@@ -12,6 +12,36 @@ const links = [
   ['contact', 'Contact'],
 ]
 
+// Pop-up message, bottom right. Call toast('text') from anywhere.
+export function toast(text, icon = 'fa-solid fa-circle-check') {
+  window.dispatchEvent(new CustomEvent('toast', { detail: { text, icon } }))
+}
+
+function Toaster() {
+  const [items, setItems] = useState([])
+  useEffect(() => {
+    const on = (e) => {
+      const id = Date.now() + Math.random()
+      setItems((list) => [...list, { id, ...e.detail }])
+      setTimeout(() => setItems((list) => list.filter((t) => t.id !== id)), 3500)
+    }
+    window.addEventListener('toast', on)
+    return () => window.removeEventListener('toast', on)
+  }, [])
+  return (
+    <div className="toasts" role="status" aria-live="polite">
+      {items.map((t) => (
+        <div key={t.id} className="toast">
+          <i className={t.icon}></i>
+          <span>{t.text}</span>
+          <button aria-label="Close" onClick={() => setItems((list) => list.filter((x) => x.id !== t.id))}><i className="fa-solid fa-xmark"></i></button>
+          <b className="bar"></b>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function go(e, id) {
   e.preventDefault()
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -104,7 +134,7 @@ function Hero() {
           <div className="ctas">
             <a href="#projects" className="btn" onClick={(e) => go(e, 'projects')}>View my work</a>
             {profile.resume
-              ? <a href={profile.resume} className="btn ghost" download="Dhruvrajsingh_Rathore_Resume.pdf"><i className="fa-solid fa-download"></i> Download CV</a>
+              ? <a href={profile.resume} className="btn ghost" download="Dhruvrajsingh_Rathore_Resume.pdf" onClick={() => toast('CV downloaded', 'fa-solid fa-file-arrow-down')}><i className="fa-solid fa-download"></i> Download CV</a>
               : <a href="#contact" className="btn ghost" onClick={(e) => go(e, 'contact')}>Let’s talk</a>}
           </div>
           <div className="socials">
@@ -358,8 +388,10 @@ function Contact() {
       await fetch(googleForm.action, { method: 'POST', mode: 'no-cors', body: data })
       setForm({ name: '', email: '', msg: '' })
       setStatus('Thanks! Your message has been sent — I’ll get back to you soon.')
+      toast('Message sent', 'fa-solid fa-paper-plane')
     } catch {
       setStatus(`Sorry, that didn’t go through. Please email me at ${profile.email}.`)
+      toast('Message not sent — please try again', 'fa-solid fa-triangle-exclamation')
     }
   }
   return (
@@ -426,6 +458,7 @@ export default function App() {
     <>
       {!entered && <Intro onEnter={() => { setEntered(true); window.scrollTo(0, 0) }} />}
       <Cursor />
+      <Toaster />
       <Nav entered={entered} />
       <main>
         <Hero />
