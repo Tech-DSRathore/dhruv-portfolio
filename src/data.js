@@ -257,6 +257,15 @@ export const projects = [
 // Certificates — images live in /public/certs
 export const certificates = [
   {
+    title: 'Agentic AI Certified Foundations Associate',
+    issuer: 'Oracle',
+    via: 'Oracle University',
+    date: 'December 2026',
+    image: '/certs/oracle-agentic-ai.jpg',
+    tint: '#c74634',
+    skills: ['Agentic AI', 'AI agents', 'Valid until Dec 2028'],
+  },
+  {
     title: 'Technology Job Simulation',
     issuer: 'Deloitte',
     via: 'Forage',
