@@ -257,6 +257,15 @@ export const projects = [
 // Certificates — images live in /public/certs
 export const certificates = [
   {
+    title: 'Technology Job Simulation',
+    issuer: 'Deloitte',
+    via: 'Forage',
+    date: 'December 2026',
+    image: '/certs/deloitte-technology.jpg',
+    tint: '#86bc25',
+    skills: ['Coding', 'Development'],
+  },
+  {
     title: 'GenAI Powered Data Analytics Job Simulation',
     issuer: 'Tata',
     via: 'Forage',
