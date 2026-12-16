@@ -160,6 +160,16 @@ export const experience = [
 // link: '' shows "Link coming soon"
 export const projects = [
   {
+    title: 'SkillForge',
+    category: 'web',
+    text: 'Career platform for engineering students — resume ATS scoring, job skill-match %, skill-gap analysis with learning plans, interview and aptitude practice, and an AI career assistant.',
+    tags: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT', 'AI'],
+    link: 'https://github.com/Tech-DSRathore/SkillForge',
+    demo: 'https://skillforge-gamma-ten.vercel.app',
+    icon: 'fa-solid fa-rocket',
+    tint: '#f97316',
+  },
+  {
     title: 'LifeLink Blood Connect',
     category: 'web',
     text: 'Platform connecting hospitals, blood banks and donors for emergency blood requests and donation-camp coordination.',
